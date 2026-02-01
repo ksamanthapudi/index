@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For my bujji ❤️</title>
+  <style>
+    body {
+      font-family: 'Comic Sans MS', cursive;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      max-width: 350px;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin: 10px;
+    }
+
+    #openBtn {
+      background-color: #ff4d6d;
+      color: white;
+    }
+
+    #yesBtn {
+      background-color: #38b000;
+      color: white;
+    }
+
+    #noBtn {
+      background-color: #ff595e;
+      color: white;
+      position: absolute;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- First Screen -->
+  <div class="card" id="firstScreen">
+    <h1>💌 For my bujji...</h1>
+    <button id="openBtn" onclick="openCard()">Open</button>
+  </div>
+
+  <!-- Question Screen -->
+  <div class="card" id="questionScreen" style="display:none;">
+    <h1>Will you be my Valentine? 💖</h1>
+    <p>No click chesi chudu… dhammu unte 😏</p>
+    <button id="yesBtn" onclick="yesClicked()">Yes 😍</button>
+    <button id="noBtn">No 🙈</button>
+  </div>
+
+  <script>
+    function openCard() {
+      document.getElementById("firstScreen").style.display = "none";
+      document.getElementById("questionScreen").style.display = "block";
+      moveNoButton();
+    }
+
+    function yesClicked() {
+      document.body.innerHTML = `
+        <div class="card">
+          <!-- 👉 PASTE YOUR MAHESH BABU MEME IMAGE LINK BELOW -->
+          <img 
+            src="https://i.ytimg.com/vi/Wy78jxkV_as/hqdefault.jpg"
+            alt="Mahesh Babu Meme"
+            style="width:250px; border-radius:15px; margin-bottom:20px;"
+          >
+
+          <h1>Bujji naadhe 😎</h1>
+          <p>Valentine’s Day naadhe 💘</p>
+          <p>
+            Eppudu isthunnav bujji ni? 🕶️😌
+          </p>
+        </div>
+      `;
+    }
+
+    const noBtn = document.getElementById("noBtn");
+
+    function moveNoButton() {
+      noBtn.addEventListener("mouseover", () => {
+        const x = Math.random() * (window.innerWidth - 120);
+        const y = Math.random() * (window.innerHeight - 60);
+        noBtn.style.left = `${x}px`;
+        noBtn.style.top = `${y}px`;
+      });
+    }
+  </script>
+
+</body>
+</html>
